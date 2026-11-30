@@ -22,6 +22,14 @@ export const App: React.FC = () => {
     setSelectedGood('');
   };
 
+  const handleSelect = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const good = event.currentTarget.dataset.good;
+
+  if (good) {
+    setSelectedGood(good);
+  }
+};
+
   return (
     <main className="section container">
       <h1 className="title is-flex is-align-items-center">
@@ -60,9 +68,10 @@ export const App: React.FC = () => {
                 ) : (
                   <button
                     data-cy="AddButton"
+                    data-good={good}
                     type="button"
                     className="button"
-                    onClick={() => setSelectedGood(good)}
+                    onClick={handleSelect}
                   >
                     +
                   </button>
