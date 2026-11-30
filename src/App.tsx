@@ -23,12 +23,12 @@ export const App: React.FC = () => {
   };
 
   const handleSelect = (event: React.MouseEvent<HTMLButtonElement>) => {
-  const good = event.currentTarget.dataset.good;
+    const good = event.currentTarget.dataset.good;
 
-  if (good) {
-    setSelectedGood(good);
-  }
-};
+    if (good) {
+      setSelectedGood(good);
+    }
+  };
 
   return (
     <main className="section container">
