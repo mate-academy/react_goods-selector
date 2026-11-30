@@ -25,9 +25,7 @@ export const App: React.FC = () => {
   return (
     <main className="section container">
       <h1 className="title is-flex is-align-items-center">
-        {selectedGood
-          ? `${selectedGood} is selected`
-          : 'No goods selected'}
+        {selectedGood ? `${selectedGood} is selected` : 'No goods selected'}
 
         {selectedGood && (
           <button
@@ -46,9 +44,7 @@ export const App: React.FC = () => {
               key={good}
               data-cy="Good"
               className={
-                selectedGood === good
-                  ? 'has-background-success-light'
-                  : ''
+                selectedGood === good ? 'has-background-success-light' : ''
               }
             >
               <td>
@@ -82,4 +78,3 @@ export const App: React.FC = () => {
     </main>
   );
 };
-
