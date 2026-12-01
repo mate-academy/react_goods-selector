@@ -28,8 +28,8 @@ export class App extends React.Component<{}, State> {
     this.setState({ selectedGood: '' });
   };
 
-  handleAddProduct = (good: string) => {
-    this.setState({ selectedGood: good });
+  handleAddProduct = (event: React.MouseEvent<HTMLButtonElement>) => {
+    this.setState({ selectedGood: event.currentTarget.value });
   };
 
   render() {
@@ -82,7 +82,8 @@ export class App extends React.Component<{}, State> {
                       data-cy="AddButton"
                       type="button"
                       className="button"
-                      onClick={() => this.handleAddProduct(good)}
+                      onClick={this.handleAddProduct}
+                      value={good}
                     >
                       +
                     </button>
@@ -90,45 +91,6 @@ export class App extends React.Component<{}, State> {
                 )}
               </tr>
             ))}
-            {/* <tr data-cy="Good">
-              <td>
-                <button data-cy="AddButton" type="button" className="button">
-                  +
-                </button>
-              </td>
-
-              <td data-cy="GoodTitle" className="is-vcentered">
-                Dumplings
-              </td>
-            </tr>
-
-            <tr data-cy="Good" className="has-background-success-light">
-              <td>
-                <button
-                  data-cy="RemoveButton"
-                  type="button"
-                  className="button is-info"
-                >
-                  -
-                </button>
-              </td>
-
-              <td data-cy="GoodTitle" className="is-vcentered">
-                Jam
-              </td>
-            </tr>
-
-            <tr data-cy="Good">
-              <td>
-                <button data-cy="AddButton" type="button" className="button">
-                  +
-                </button>
-              </td>
-
-              <td data-cy="GoodTitle" className="is-vcentered">
-                Garlic
-              </td>
-            </tr> */}
           </tbody>
         </table>
       </main>
